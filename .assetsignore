@@ -5,3 +5,7 @@ wrangler.jsonc
 node_modules
 documentation
 .wrangler
+worker.mjs
+tests
+DOWNLOADS.md
+dsgn/plaksa/Images

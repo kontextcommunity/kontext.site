@@ -98,7 +98,9 @@ html.lenis,html.lenis body{height:auto}
 
 /* ============ 3. HERO ============ */
 .hero{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding-top:24px}
-.hero__c{display:flex;align-items:center;justify-content:center}
+.hero__c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vw,72px);padding:36px 0}
+.hero__download{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);padding:16px;min-height:56px;min-width:220px;gap:12px;font:500 var(--t-s)/1.2 var(--f);text-transform:uppercase;letter-spacing:.04em;transition:background .3s,color .3s}
+.hero__download:hover{background:var(--ink);color:var(--cream)}
 .hero__word{display:flex;align-items:center;white-space:nowrap;font:700 var(--t-hero)/.8 var(--f);letter-spacing:-.055em}
 .hero__word .ln{padding:.04em 0 .2em;margin:-.04em 0 -.2em}
 .hero__word .ln>span{padding:0 .02em}
@@ -324,7 +326,7 @@ html.is-dragging .marq{cursor:grabbing}
 <nav class="nav" id="nav" aria-label="Main">
   <a class="nav__mark" href="#top">k.stage</a>
   <div class="nav__links">
-    <a href="#unique">Unique</a><a href="#functions">Functions</a><a href="#also">Also inside</a><a href="#before">Before / now</a><a href="#status">Status</a><a href="#get">Get it</a>
+    <a href="#unique">Unique</a><a href="#functions">Functions</a><a href="#also">Also inside</a><a href="#before">Before / now</a><a href="#status">Status</a><a href="/download/plugin" download data-plugin-download>Download plugin</a>
   </div>
 </nav>
 <div class="cursor" id="cursor" aria-hidden="true"><span>drag</span></div>
@@ -340,6 +342,7 @@ html.is-dragging .marq{cursor:grabbing}
         <span class="hero__slot" id="heroSlot"><canvas id="heroCanvas"></canvas></span>
         <span class="ln"><span>.stage</span></span>
       </div>
+      <a class="hero__download" href="/download/plugin" download data-plugin-download>Download plugin <span aria-hidden="true">↗</span></a>
     </div>
     <div class="hero__b">
       <div class="status" aria-live="polite"><i></i><div><b>Agent</b><span id="statusText">thinking</span></div></div>
@@ -401,7 +404,7 @@ html.is-dragging .marq{cursor:grabbing}
           <li class="fade"><span class="n">03</span><div><b>Permissions in the chat</b><p>Ask, Plan, Auto and Bypass. Every risky action shows up in the chat: allow it, deny it, or allow it for the whole chat. Switch from the pill or with Shift+Tab.</p></div></li>
           <li class="fade"><span class="n">04</span><div><b>One file for the team</b><p>The component saves to a single <code>.tox</code> with settings inside. Drop it into a network and it starts on its own. Keys and tokens never go into the file.</p></div></li>
         </ol>
-        <div class="cells"><a class="cell" href="#functions">All functions</a><a class="cell" href="#tools">Agent tools</a><a class="cell" href="#get">Get the .tox</a></div>
+        <div class="cells"><a class="cell" href="#functions">All functions</a><a class="cell" href="#tools">Agent tools</a><a class="cell" href="/download/plugin" download data-plugin-download>Download plugin</a></div>
       </div>
     </div>
   </section>
@@ -516,18 +519,18 @@ html.is-dragging .marq{cursor:grabbing}
 
   <!-- GET -->
   <section class="sec sec--red get wrap reveal" id="get">
-    <div class="sec-top"><span class="label">Get it</span><p>Early access. One file, no installer on the receiving end.</p></div>
+    <div class="sec-top"><span class="label">Download plugin</span><p>Download kontext.stage from Google Drive and bring the chat into TouchDesigner.</p></div>
     <h2 class="get__h"><span class="ln"><span>Drop the .tox.</span></span><span class="ln"><span>Start talking.</span></span></h2>
     <div class="get__lead"><p class="fade">Drag the component into your network. The panel opens, the server starts, and the agent is ready to build.</p></div>
     <div class="thumbs" aria-hidden="true"><div class="thumbs__track" id="thumbsTrack"></div></div>
-    <div class="cells"><a class="cell" id="ctaGet" href="#get">Request the .tox</a><a class="cell" href="#functions">See every function</a><a class="cell" href="#status">Read the limits</a></div>
+    <div class="cells"><a class="cell" id="ctaGet" href="/download/plugin" download data-plugin-download>Download plugin</a><a class="cell" href="#functions">See every function</a><a class="cell" href="#status">Read the limits</a></div>
     <div class="doctor"><span class="label">If something breaks</span><p>Open Settings and run Doctor first. Send us its report, along with <code>export.log</code> if you have one.</p></div>
   </section>
 </main>
 
 <footer class="sec foot wrap">
   <div class="foot__g">
-    <div><h5>Plugin</h5><a href="#unique">What's unique</a><a href="#functions">Functions</a><a href="#tools">Agent tools</a></div>
+    <div><h5>Plugin</h5><a href="/download/plugin" download data-plugin-download>Download plugin</a><a href="#unique">What's unique</a><a href="#functions">Functions</a><a href="#tools">Agent tools</a></div>
     <div><h5>Team</h5><a href="#also">Also inside</a><a href="#before">Before / now</a><a href="#status">Status</a></div>
     <div><h5>Works with</h5><span>Claude Code</span><span>Codex</span><span>13 API providers</span></div>
     <div><h5>For</h5><span>TouchDesigner</span><span>One .tox</span><span>Keys stay on your machine</span></div>
@@ -540,7 +543,6 @@ html.is-dragging .marq{cursor:grabbing}
 <script>
 (() => {
 /* ================= CONFIG ================= */
-const CONTACT = '#get';                 // put your request link here (form, Telegram, Instagram…)
 const AGENTS = [
   ['Claude Code', 'subscription'], ['Codex', 'ChatGPT plan'], ['13 API providers', 'OpenAI-compatible'],
   ['Claude Desktop', 'MCP'], ['Gemini', 'MCP'], ['Cursor', 'MCP'], ['VS Code', 'MCP'], ['Windsurf', 'MCP']
@@ -678,7 +680,6 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const el = $(id); if (!el) return; e.preventDefault();
   lenis ? lenis.scrollTo(el, { duration: 1.4 }) : el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
 }));
-if (CONTACT !== '#get') { const a = $('#ctaGet'); a.href = CONTACT; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
 
 /* ================= REVEALS ================= */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
@@ -886,5 +887,6 @@ setTimeout(() => hero.classList.add('is-docked'), reduced ? 0 : 900);
 setTimeout(() => $('#nav').classList.add('is-in'), reduced ? 0 : 1700);
 })();
 </script>
+<script src="../../assets/js/plugin-download.js" defer></script>
 </body>
 </html>
