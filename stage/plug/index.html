@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../../assets/js/motion.js"></script>
 <title>kontext.stage</title>
 <meta name="description" content="kontext.stage — a chat panel inside TouchDesigner. Claude Code, Codex or any API model builds, checks and ships your network.">
 <meta name="theme-color" content="#f1ede6">
@@ -97,7 +98,7 @@ html.lenis,html.lenis body{height:auto}
 @media (hover:none){.cursor{display:none}}
 
 /* ============ 3. HERO ============ */
-.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding-top:24px}
+.hero{min-height:calc(var(--kx-vh, 1vh) * 100);min-height:calc(var(--kx-vh, 1vh) * 100);display:grid;grid-template-rows:1fr auto;padding-top:24px}
 .hero__c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vw,72px);padding:36px 0}
 .hero__download{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);padding:16px;min-height:56px;min-width:220px;gap:12px;font:500 var(--t-s)/1.2 var(--f);text-transform:uppercase;letter-spacing:.04em;transition:background .3s,color .3s}
 .hero__download:hover{background:var(--ink);color:var(--cream)}
@@ -317,6 +318,27 @@ html.is-dragging .marq{cursor:grabbing}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+}
+
+</style>
+<style>
+/* Mobile scroll/layout policy. Keep decorative layers inside the viewport. */
+@media (max-width:900px), (pointer:coarse) {
+  html { overflow-x:clip; }
+  body { overflow-x:clip; }
+  * { -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
+  img, video { max-width:100%; }
+}
+@media (max-width:900px), (pointer:coarse) {
+  .hero__c, .hero__b > *, .uniq__grid > *, .bn__main > *, .get__lead > * { min-width:0; }
+  .hero__word { width:max-content; flex-shrink:0; }
+  .hero__download { min-width:0; max-width:100%; }
+  .nav { mix-blend-mode:normal; color:var(--ink); background:var(--cream); padding-bottom:8px; }
+  .foot__word { font-size:15vw; }
+  .chips code { overflow-wrap:anywhere; }
+  .stack { height:calc(min(92.5vw,475px) + 100px); overflow:clip; }
+  .st { height:auto; min-height:360px; padding-bottom:24px; }
+  .st__num { position:relative; bottom:auto; margin-top:28px; font-size:44vw; }
 }
 </style>
 </head>
@@ -571,9 +593,10 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const map = (v, a, b) => clamp((v - a) / (b - a));
+const compact = KXMotion.compact();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(hover: none)').matches;
-let vw = innerWidth, vh = innerHeight;
+let vw = document.documentElement.clientWidth, vh = KXMotion.height;
 const rnd = (() => { let s = 11; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
 
 /* ================= GENERATIVE ARTS (original, TouchDesigner-flavoured) ================= */
@@ -662,19 +685,25 @@ const ARTS = {
 const ART_KEYS = Object.keys(ARTS);
 const live = new Set();                  // canvases currently on screen
 function sizeCanvas(cv) {
-  const dpr = Math.min(1.5, devicePixelRatio || 1), r = cv.getBoundingClientRect();
+  const dpr = Math.min(compact ? 1 : 1.5, devicePixelRatio || 1), r = cv.getBoundingClientRect();
   cv.width = Math.max(1, r.width * dpr); cv.height = Math.max(1, r.height * dpr);
-  cv._w = cv.width; cv._h = cv.height;
+  cv._w = cv.width; cv._h = cv.height; cv._drawnArt = null;
 }
 function register(cv, art, speed = 1) {
   cv._art = art; cv._speed = speed; sizeCanvas(cv);
   cvIO.observe(cv);
 }
 const cvIO = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? live.add(e.target) : live.delete(e.target)), { rootMargin: '100px' });
-function drawCanvas(cv, t) { const c = cv.getContext('2d'); ARTS[cv._art](c, cv._w, cv._h, t * cv._speed); }
+function drawCanvas(cv, t) {
+  // Keep the procedural artwork on phones without repainting 26 canvases during a swipe.
+  if ((compact || reduced) && cv._drawnArt === cv._art) return;
+  const c = cv.getContext('2d');
+  ARTS[cv._art](c, cv._w, cv._h, (compact || reduced ? 1 : t) * cv._speed);
+  cv._drawnArt = cv._art;
+}
 
 /* ================= SMOOTH SCROLL ================= */
-const lenis = (!reduced && window.Lenis) ? new Lenis({ lerp: .1, smoothWheel: true, syncTouch: false }) : null;
+const lenis = KXMotion.createScroll({ lerp: .1, smoothWheel: true, syncTouch: false });
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const id = a.getAttribute('href'); if (id.length < 2) return;
   const el = $(id); if (!el) return; e.preventDefault();
@@ -818,53 +847,56 @@ if (!touch) {
 /* ================= MEASURE ================= */
 let L = {};
 function measure() {
-  vw = innerWidth; vh = innerHeight;
+  vw = document.documentElement.clientWidth; vh = KXMotion.height;
   const top = el => el.getBoundingClientRect().top + scrollY;
   L.pix = pixSets.map(s => ({ top: top(s.sec), h: s.sec.offsetHeight }));
   L.st = { top: top($('#status')), h: $('#status').offsetHeight };
-  $$('canvas').forEach(cv => cv._art && sizeCanvas(cv));
   fitHero(); layoutStack();
+  $$('canvas').forEach(cv => cv._art && sizeCanvas(cv));
+  marqueeWidth = mTrack.scrollWidth / 3 || 1; thumbsWidth = tt.scrollWidth / 2 || 1;
 }
 
 /* ================= LOOP ================= */
 let last = performance.now();
+let marqueeWidth = 1, thumbsWidth = 1;
 function raf(now) {
+  if (document.hidden) { last = now; requestAnimationFrame(raf); return; }
   const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
   lenis && lenis.raf(now);
   const y = scrollY;                     // Lenis drives native scroll, so scrollY is always current
 
   // hero slot: cycle a new patch every 700 ms
-  if (now - heroLast > 700) { heroLast = now; heroIdx = (heroIdx + 1) % ART_KEYS.length; heroCv._art = ART_KEYS[heroIdx]; }
-  drawCanvas(heroCv, reduced ? 0 : t);
+  if (!compact && !reduced && now - heroLast > 700) { heroLast = now; heroIdx = (heroIdx + 1) % ART_KEYS.length; heroCv._art = ART_KEYS[heroIdx]; }
+  if (live.has(heroCv)) drawCanvas(heroCv, reduced ? 0 : t);
 
   // live canvases
   live.forEach(cv => cv !== heroCv && drawCanvas(cv, reduced ? 0 : t));
 
   // marquee
-  if (!mq.drag) { mq.x += (reduced ? 0 : mq.auto) * dt + mq.v; mq.v *= .93; }
-  const w3 = mTrack.scrollWidth / 3 || 1; mq.x = ((mq.x % w3) - w3) % w3;
+  if (!mq.drag) { mq.x += (reduced || compact ? 0 : mq.auto) * dt + mq.v; mq.v *= .93; }
+  const w3 = marqueeWidth; mq.x = ((mq.x % w3) - w3) % w3;
   mTrack.style.transform = `translate3d(${mq.x}px,0,0)`;
 
   // pixel dissolve: progress 0 when the section bottom is at the viewport bottom, 1 when it is at 25% from top
-  pixSets.forEach((s, i) => {
+  if (!compact && !reduced) pixSets.forEach((s, i) => {
     const m = L.pix[i]; const p = map(y + vh - (m.top + m.h), -vh * .05, vh * .75);
     s.cells.forEach(c => { const on = p > c.th; if (on !== c.on) { c.on = on; c.el.classList.toggle('on', on); } });
   });
 
   // status number parallax
   const sp = map(y + vh, L.st.top, L.st.top + L.st.h + vh);
-  $('#stNum').style.transform = `translate3d(0,${lerp(18, -6, sp)}%,0)`;
+  if (!compact && !reduced) $('#stNum').style.transform = `translate3d(0,${lerp(18, -6, sp)}%,0)`;
 
   // before/now autoplay with progress bar
-  if (!bnHover && !reduced) bnProg = clamp((now - bnT0) / BN_DUR);
+  if (!bnHover && !reduced && !compact) bnProg = clamp((now - bnT0) / BN_DUR);
   const bar = thumbs.children[bnI] && thumbs.children[bnI].querySelector('i'); if (bar) bar.style.transform = `scaleX(${bnProg})`;
   if (bnProg >= 1) { bnProg = 0; showBn((bnI + 1) % BEFORE.length); }
 
   // thumbs marquee in CTA
-  const tw = tt.scrollWidth / 2 || 1; tt._x = ((tt._x || 0) - (reduced ? 0 : 30 * dt)) % tw; tt.style.transform = `translate3d(${tt._x}px,0,0)`;
+  const tw = thumbsWidth; tt._x = ((tt._x || 0) - (reduced || compact ? 0 : 30 * dt)) % tw; tt.style.transform = `translate3d(${tt._x}px,0,0)`;
 
   // cursor
-  cx = lerp(cx, tx, .25); cy = lerp(cy, ty, .25); cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+  if (!compact) { cx = lerp(cx, tx, .25); cy = lerp(cy, ty, .25); cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; }
 
   requestAnimationFrame(raf);
 }
@@ -879,7 +911,7 @@ thumbCvs.forEach((cv, i) => register(cv, tKeys[i % 8], .5));
 measure();
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure);
 addEventListener('load', measure);
-let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(measure, 150); });
+let rT; KXMotion.onResize( () => { clearTimeout(rT); rT = setTimeout(measure, 150); });
 requestAnimationFrame(raf);
 // intro: words rise, then the slot docks into the word, then nav drops in
 requestAnimationFrame(() => { hero.classList.add('is-in'); });

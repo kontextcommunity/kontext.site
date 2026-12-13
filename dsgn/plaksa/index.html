@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../../assets/js/motion.js"></script>
 <title>PLAKSA</title>
 <meta name="description" content="PLAKSA — open format DJ. Shanghai · Moscow. House, techno, hip-hop, R&B.">
 <meta name="theme-color" content="#0b0a0a">
@@ -52,7 +53,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:hidden}
 
 /* wordmark: typeset, sized by JS to an exact width */
-.wm{font:800 100px/.74 var(--f);letter-spacing:-.065em;text-transform:uppercase;white-space:nowrap;display:block;padding-top:.04em}
+.wm{font:800 100px/.74 var(--f);letter-spacing:-.065em;text-transform:uppercase;white-space:nowrap;display:block;width:max-content;padding-top:.04em}
 
 /* ============ 2. LOADER ============ */
 .loader{position:fixed;inset:0;z-index:300;background:var(--red);color:var(--ink);animation:swipeup 1.2s var(--ease-out-quart) 1.5s forwards}
@@ -75,7 +76,7 @@ html.is-animating .view{opacity:0}
 .page.is-active{display:block}
 
 /* ============ 5. HOME: infinite wall ============ */
-.page--home{height:100svh;overflow:hidden;position:relative}
+.page--home{height:calc(var(--kx-vh, 1vh) * 100);overflow:hidden;position:relative}
 .wall{position:absolute;inset:0;overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
 html.is-dragging .wall{cursor:grabbing}
 .wall__inner{position:absolute;inset:0;transform:scale(1.15)}
@@ -109,7 +110,7 @@ html.is-dragging .dot::before{transform:translate(-50%,-50%) scale(0)!important}
 .item__cap{display:block;margin-top:8px;opacity:.6}
 
 /* ============ 7. TEXT PAGES (Sound / Experience / Booking) ============ */
-.text{padding:var(--top) calc(var(--gut) - var(--col)) var(--top);display:flex;align-items:flex-start;min-height:100svh}
+.text{padding:var(--top) calc(var(--gut) - var(--col)) var(--top);display:flex;align-items:flex-start;min-height:calc(var(--kx-vh, 1vh) * 100)}
 .text__main{flex:0 0 50%;max-width:50%;padding:0 var(--col)}
 .text__side{flex:0 0 50%;max-width:50%;padding:0 var(--col) 0 calc(4.1667% + var(--col));position:sticky;top:var(--top)}
 .big{font:700 var(--t-big)/1 var(--f);letter-spacing:-.04em;margin:0 0 60px}
@@ -175,6 +176,17 @@ body[data-page=booking]{--page-bg:var(--pink);--page-fg:var(--ink);--btn-bg:var(
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
 }
+
+</style>
+<style>
+/* Mobile scroll/layout policy. Keep decorative layers inside the viewport. */
+@media (max-width:900px), (pointer:coarse) {
+  html { overflow-x:clip; }
+  body { overflow-x:clip; }
+  * { -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
+  img, video { max-width:100%; }
+}
+
 </style>
 </head>
 <body>
@@ -326,9 +338,9 @@ const PHOTOS = [
   { src: 'w-14', w: 960,  h: 540,  cap: 'Techno · live energy', video: true }
 ];
 const src = p => `assets/${p.src}.${p.video ? 'mp4' : 'jpg'}`;
-const mediaTag = (p, extra = '') => p.video
-  ? `<video src="${src(p)}" muted loop playsinline autoplay preload="auto" ${extra}></video>`
-  : `<img src="${src(p)}" alt="" draggable="false" loading="lazy" ${extra}>`;
+const mediaTag = (p, extra = '') => p.video && !KXMotion.compact() && !KXMotion.reduced
+  ? `<video src="${src(p)}" muted loop playsinline preload="metadata" ${extra}></video>`
+  : `<img src="${p.video ? `assets/${p.src}-poster.jpg` : KXMotion.compact() ? `assets/${p.src}-small.jpg` : src(p)}" alt="" draggable="false" loading="lazy" ${extra}>`;
 
 /* ================= HELPERS ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -345,7 +357,7 @@ const vidObs = (typeof IntersectionObserver !== 'undefined') ? new IntersectionO
 const markLoaded = el => {
   const on = () => el.classList.add('is-loaded');
   if (el.tagName === 'VIDEO') {
-    const start = () => { on(); el.play().catch(() => {}); };
+    const start = on;
     if (el.readyState >= 2) start(); else el.addEventListener('loadeddata', start, { once: true });
     if (vidObs) vidObs.observe(el);
   } else {
@@ -358,6 +370,7 @@ const markLoaded = el => {
 function fitWordmarks(){
   const target = innerWidth > 900 ? innerWidth * .5 - 22 : innerWidth - 30;
   $$('[data-fit=wm]').forEach(el => {
+    if (!el.getClientRects().length) return;
     el.style.fontSize = '100px';
     const w = el.getBoundingClientRect().width || 1;
     el.style.fontSize = (100 * target / w) + 'px';
@@ -365,7 +378,7 @@ function fitWordmarks(){
 }
 
 /* ================= SMOOTH SCROLL (text pages only) ================= */
-const lenis = (!reduced && window.Lenis) ? new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false }) : null;
+const lenis = KXMotion.createScroll({ lerp: 0.1, smoothWheel: true, syncTouch: false });
 
 /* ================= HOME: INFINITE WALL ================= */
 const wall = $('#wall'), inner = $('#wallInner');
@@ -378,6 +391,7 @@ function buildWall(){
   COLS = Math.max(6, Math.ceil(vw / C) + 3);
   ROWS = Math.max(4, Math.ceil(vh / C) + 3);
   W = COLS * C; H = ROWS * C;
+  inner.querySelectorAll('video').forEach(v => { vidObs?.unobserve(v); v.pause(); v.removeAttribute('src'); v.load(); });
   inner.innerHTML = '';
   tiles = [];
   const pad = vw > 900 ? vw * .03 : vw * .05;
@@ -450,7 +464,7 @@ const endDrag = e => {
   drag = null;
 };
 wall.addEventListener('pointerup', endDrag);
-wall.addEventListener('pointercancel', endDrag);
+wall.addEventListener('pointercancel', () => { drag = null; cam.vx = cam.vy = 0; document.documentElement.classList.remove('is-dragging'); });
 wall.addEventListener('keydown', e => { const b = e.target.closest('.tile__btn'); if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openLb(+b.dataset.i); } });
 
 /* ================= LISTING ================= */
@@ -481,7 +495,7 @@ function showLb(i){
   lbNum.textContent = String(lbI + 1).padStart(2, '0') + ' / ' + String(PHOTOS.length).padStart(2, '0');
 }
 function openLb(i){ lastFocus = document.activeElement; showLb(i); lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); lenis && lenis.stop(); $('#lbClose').focus(); }
-function closeLb(){ lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); if (current !== 'home') lenis && lenis.start(); lastFocus && lastFocus.focus && lastFocus.focus(); }
+function closeLb(){ lbVid.pause(); lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); if (current !== 'home') lenis && lenis.start(); lastFocus && lastFocus.focus && lastFocus.focus(); }
 $('#lbClose').addEventListener('click', closeLb);
 $('#lbPrev').addEventListener('click', () => showLb(lbI - 1));
 $('#lbNext').addEventListener('click', () => showLb(lbI + 1));
@@ -525,46 +539,17 @@ $('#copyWechat').addEventListener('click', () => {
   try { navigator.clipboard.writeText('plaksa').then(done, fallback); } catch (e) { fallback(); }
 });
 
-/* ================= TILT (mobile) ================= */
-// Device orientation drives the wall: tilt the phone and photos drift that way.
-// iOS 13+ needs explicit permission on a user gesture; Android grants it silently.
-const tilt = { b: 0, g: 0, baseB: null, active: false };
-function tiltHandler(e){
-  if (tilt.baseB === null && e.beta !== null) tilt.baseB = e.beta;   // first reading = rest pose
-  tilt.b = (e.beta || 0) - (tilt.baseB || 0);
-  tilt.g = e.gamma || 0;
-  tilt.active = true;
-}
-function initTilt(){
-  if (typeof DeviceOrientationEvent === 'undefined') return;
-  const attach = () => addEventListener('deviceorientation', tiltHandler, true);
-  if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-    const once = () => {
-      removeEventListener('touchend', once); removeEventListener('click', once);
-      DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') attach(); }).catch(() => {});
-    };
-    addEventListener('touchend', once, { passive: true });
-    addEventListener('click', once);
-  } else attach();
-}
-if (innerWidth <= 900 && !reduced) initTilt();
-
 /* ================= LOOP ================= */
 let last = performance.now();
 function raf(t){
   const dt = Math.min(.05, (t - last) / 1000); last = t;
   lenis && lenis.raf(t);
-  if (current === 'home' && !lb.classList.contains('is-open')) {
-    if (!reduced && !drag) { cam.tx += DRIFT.x * dt; cam.ty += DRIFT.y * dt; }
-    if (tilt.active && !drag) {
-      // dead zone 4° to kill jitter; multiplier tuned so a 20° tilt ~ 70 px/s
-      const dz = v => Math.abs(v) > 4 ? v - Math.sign(v) * 4 : 0;
-      cam.tx += dz(tilt.g) * 4 * dt;
-      cam.ty += dz(tilt.b) * 4 * dt;
-    }
+  if (!document.hidden && current === 'home' && !lb.classList.contains('is-open')) {
+    if (!KXMotion.compact() && !reduced && !drag) { cam.tx += DRIFT.x * dt; cam.ty += DRIFT.y * dt; }
     if (!drag && (Math.abs(cam.vx) > .05 || Math.abs(cam.vy) > .05)) { cam.tx += cam.vx; cam.ty += cam.vy; cam.vx *= .92; cam.vy *= .92; }
+    const moved = Math.abs(cam.x - cam.tx) + Math.abs(cam.y - cam.ty) > .01;
     cam.x = lerp(cam.x, cam.tx, .1); cam.y = lerp(cam.y, cam.ty, .1);
-    renderWall();
+    if (moved) renderWall();
   }
   requestAnimationFrame(raf);
 }
@@ -574,7 +559,7 @@ buildWall(); renderWall();
 route();
 fitWordmarks();
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitWordmarks);
-let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { buildWall(); renderWall(); fitWordmarks(); }, 150); });
+let rT; KXMotion.onResize( () => { clearTimeout(rT); rT = setTimeout(() => { buildWall(); renderWall(); fitWordmarks(); }, 150); });
 requestAnimationFrame(raf);
 const loader = $('#loader');
 if (reduced) loader.remove(); else loader.addEventListener('animationend', e => { if (e.animationName === 'swipeup') loader.remove(); });

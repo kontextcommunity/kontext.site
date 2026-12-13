@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../../assets/js/motion.js"></script>
 <title>PEAK — Andrey Glotov</title>
 <meta name="description" content="PEAK — Andrey Glotov. DJ & Sound Designer · Moscow / International.">
 <meta name="theme-color" content="#850000">
@@ -135,7 +136,7 @@ html.lenis,html.lenis body{height:auto}
 .menu__foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--fg-70)}
 
 /* ============ 4. HERO ============ */
-.hero{position:relative;height:100vh;height:100svh}
+.hero{position:relative;height:calc(var(--kx-vh, 1vh) * 100);height:calc(var(--kx-vh, 1vh) * 100)}
 .hero__mask{position:absolute;inset:0;overflow:hidden;clip-path:inset(var(--iy,0%) var(--ix,0%));background:#b9bcbb}
 .hero__media{position:absolute;inset:0;will-change:transform}
 .hero__media img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
@@ -147,12 +148,12 @@ html.lenis,html.lenis body{height:auto}
 @keyframes cue{0%{transform:translateY(-100%)}55%,100%{transform:translateY(100%)}}
 
 /* ============ 5. DISCOVER (sticky canvas) ============ */
-.discover{position:relative;height:320vh}
-.discover__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.discover{position:relative;height:calc(var(--kx-vh, 1vh) * 320)}
+.discover__stage{position:sticky;top:0;height:calc(var(--kx-vh, 1vh) * 100);height:calc(var(--kx-vh, 1vh) * 100);overflow:hidden}
 .discover canvas{position:absolute;inset:0;width:100%;height:100%}
 .discover__t{position:absolute;left:0;right:0;text-align:center;font-size:var(--t-d1);pointer-events:none}
-.discover__t--1{top:22vh}
-.discover__t--2{bottom:9vh}
+.discover__t--1{top:calc(var(--kx-vh, 1vh) * 22)}
+.discover__t--2{bottom:calc(var(--kx-vh, 1vh) * 9)}
 .discover__content{position:absolute;left:50%;top:50%;width:min(560px,calc(100% - 2*var(--gutter)));transform:translate(-50%,-50%);text-align:center}
 .discover__content h2{font:400 var(--t-d3)/1.18 var(--f-body);letter-spacing:-.01em;margin:0 0 18px}
 .discover__content p{margin:0 auto 26px;max-width:470px;color:var(--fg-70)}
@@ -166,29 +167,29 @@ html.lenis,html.lenis body{height:auto}
 
 /* ============ 6. TIMELINE STEPPER ============ */
 .stepper{position:relative;background:var(--black)}
-.stepper__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.stepper__head{position:absolute;left:0;right:0;top:calc(var(--header-h) + 9vh);text-align:center}
+.stepper__stage{position:sticky;top:0;height:calc(var(--kx-vh, 1vh) * 100);height:calc(var(--kx-vh, 1vh) * 100);overflow:hidden}
+.stepper__head{position:absolute;left:0;right:0;top:calc(var(--header-h) + calc(var(--kx-vh, 1vh) * 9));text-align:center}
 .stepper__head .display{font-size:var(--t-d1)}
 .stepper__grow{position:absolute;overflow:hidden;will-change:left,top,width,height;background:#111}
 .panel{position:absolute;inset:0;overflow:hidden;color:#fff;isolation:isolate}
 .panel__img{position:absolute;inset:-2px;will-change:transform}
 .panel__img img{width:100%;height:100%;object-fit:cover}
 .panel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,4,4,.62),rgba(10,4,4,0) 55%);pointer-events:none}
-.panel__copy{position:absolute;z-index:2;left:calc(var(--gutter) + 46px);bottom:calc(var(--gutter) + 14vh);max-width:430px}
+.panel__copy{position:absolute;z-index:2;left:calc(var(--gutter) + 46px);bottom:calc(var(--gutter) + calc(var(--kx-vh, 1vh) * 14));max-width:430px}
 .panel__copy h3{font:400 var(--t-d2)/1 var(--f-display);margin:8px 0 12px;text-transform:uppercase}
 .panel__copy h3 em{font-size:.86em}
 .panel__copy p{margin:0;color:rgba(255,255,255,.86)}
 .panel__copy strong{font-weight:600;color:#fff}
 .panel--stat{background:var(--red)}
 .panel--stat::after{display:none}
-.panel__stat{position:absolute;right:var(--gutter);top:calc(var(--header-h) + 6vh);text-align:right;font:400 clamp(70px,13vw,230px)/.85 var(--f-display);letter-spacing:-.02em}
+.panel__stat{position:absolute;right:var(--gutter);top:calc(var(--header-h) + calc(var(--kx-vh, 1vh) * 6));text-align:right;font:400 clamp(70px,13vw,230px)/.85 var(--f-display);letter-spacing:-.02em}
 .panel__stat small{display:block;font:400 12px/1.5 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--fg-70);margin-top:14px}
-.panel__stat+.panel__stat{top:auto;bottom:calc(var(--gutter) + 15vh)}
+.panel__stat+.panel__stat{top:auto;bottom:calc(var(--gutter) + calc(var(--kx-vh, 1vh) * 15))}
 .stepper__dots{position:absolute;z-index:5;left:var(--gutter);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .5s}
 .stepper__dots.is-on{opacity:1}
 .stepper__dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .4s,transform .4s var(--ease-out-quart)}
 .stepper__dots i.is-active{background:#fff;transform:scale(1.4)}
-.stepper__cap{position:absolute;z-index:4;left:0;bottom:calc(var(--gutter) + 2vh);white-space:nowrap;color:#fff;font:400 var(--t-d1)/1 var(--f-display);text-transform:uppercase;will-change:transform;pointer-events:none}
+.stepper__cap{position:absolute;z-index:4;left:0;bottom:calc(var(--gutter) + calc(var(--kx-vh, 1vh) * 2));white-space:nowrap;color:#fff;font:400 var(--t-d1)/1 var(--f-display);text-transform:uppercase;will-change:transform;pointer-events:none}
 .stepper__cap em{font-size:.86em}
 .stepper__cap .dim{opacity:.42;transition:opacity .5s}
 /* swipe mode (≤700px, class set by measure()): sticky full-screen stage, vertical scroll flips the chapters
@@ -196,18 +197,18 @@ html.lenis,html.lenis body{height:auto}
 .stepper.is-swipe .stepper__grow{left:0;top:0;width:100%;height:100%;background:transparent;will-change:auto}
 .stepper.is-swipe .panel{will-change:transform}
 .stepper.is-swipe .panel__img{inset:0 -15%}
-.stepper.is-swipe .panel__copy{bottom:calc(var(--gutter) + 2vh + 1.05 * clamp(52px,15.5vw,84px) + 40px)}
-.stepper.is-swipe .stepper__dots{display:flex;flex-direction:row;top:auto;left:var(--gutter);bottom:calc(var(--gutter) + 2vh + 1.05 * clamp(52px,15.5vw,84px) + 14px);transform:none}
+.stepper.is-swipe .panel__copy{bottom:calc(var(--gutter) + calc(var(--kx-vh, 1vh) * 2) + 1.05 * clamp(52px,15.5vw,84px) + 40px)}
+.stepper.is-swipe .stepper__dots{display:flex;flex-direction:row;top:auto;left:var(--gutter);bottom:calc(var(--gutter) + calc(var(--kx-vh, 1vh) * 2) + 1.05 * clamp(52px,15.5vw,84px) + 14px);transform:none}
 
 /* ============ 7. LARGE TITLE ============ */
-.ltitle{padding:clamp(80px,12vh,140px) var(--gutter) clamp(50px,7vh,80px);text-align:center}
+.ltitle{padding:clamp(80px,calc(var(--kx-vh, 1vh) * 12),140px) var(--gutter) clamp(50px,calc(var(--kx-vh, 1vh) * 7),80px);text-align:center}
 .ltitle .display{font-size:var(--t-d1)}
 .ltitle p.fade{max-width:520px;margin:28px auto 0;color:var(--fg-70)}
 
 /* ============ 8. DIPTYCH ============ */
 .diptych{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding:0 var(--gutter)}
 .diptych__left{position:relative}
-.diptych__sticky{position:sticky;top:var(--gutter);height:calc(100vh - 2*var(--gutter))}
+.diptych__sticky{position:sticky;top:var(--gutter);height:calc(calc(var(--kx-vh, 1vh) * 100) - 2*var(--gutter))}
 .media{position:relative;overflow:hidden;background:var(--red-2);clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease-in-out-quart)}
 .media.is-in{clip-path:inset(0 0 0 0)}
 .media img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transition:transform 1.8s var(--ease-out-expo)}
@@ -217,15 +218,15 @@ html.lenis,html.lenis body{height:auto}
 .diptych__right{display:flex;flex-direction:column;gap:var(--gap)}
 .diptych__row{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .diptych__row .media{aspect-ratio:4/5}
-.dtext{padding:clamp(60px,12vh,140px) 12% clamp(60px,12vh,140px)}
+.dtext{padding:clamp(60px,calc(var(--kx-vh, 1vh) * 12),140px) 12% clamp(60px,calc(var(--kx-vh, 1vh) * 12),140px)}
 .dtext h3{font:400 var(--t-d3)/1.18 var(--f-body);letter-spacing:-.01em;margin:0 0 20px;text-align:center}
 .dtext p{margin:0 0 14px;color:var(--fg-70)}
 .dtext .btn{margin:16px auto 0;display:flex;width:max-content}
 .diptych__wide{aspect-ratio:16/11}
 
 /* ============ 9. RESIDENCY GRID + PUSH ============ */
-.grid-push{position:relative;padding:0 var(--gutter) clamp(60px,10vh,120px)}
-.rgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(24px,5vw,90px) clamp(16px,3.6vw,60px);padding:4vh 4vw 12vh}
+.grid-push{position:relative;padding:0 var(--gutter) clamp(60px,calc(var(--kx-vh, 1vh) * 10),120px)}
+.rgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(24px,5vw,90px) clamp(16px,3.6vw,60px);padding:calc(var(--kx-vh, 1vh) * 4) 4vw calc(var(--kx-vh, 1vh) * 12)}
 .tile{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:4/5;padding:14px;border:1px solid var(--line);background:var(--red);position:relative;overflow:hidden;isolation:isolate;opacity:0;transform:translateY(60px);transition:opacity 1s var(--ease-out-quart),transform 1.2s var(--ease-out-quart),color .45s var(--ease-out-quart),border-color .45s}
 .tile.is-in{opacity:1;transform:none}
 .tile::before{content:"";position:absolute;inset:0;background:var(--black);transform:scaleY(0);transform-origin:50% 100%;transition:transform .6s var(--ease-out-quart);z-index:-1}
@@ -239,19 +240,19 @@ html.lenis,html.lenis body{height:auto}
 .tile--img{padding:0;border:0}
 .tile--img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .push-rail{position:absolute;inset:0;pointer-events:none}
-.push-rail .btn{position:sticky;top:calc(50vh - 22px);pointer-events:auto;box-shadow:0 10px 40px rgba(11,6,6,.35)}
-.push-rail__inner{position:absolute;top:22vh;bottom:22vh;left:0;right:0;display:flex;justify-content:center;align-items:flex-start}
+.push-rail .btn{position:sticky;top:calc(calc(var(--kx-vh, 1vh) * 50) - 22px);pointer-events:auto;box-shadow:0 10px 40px rgba(11,6,6,.35)}
+.push-rail__inner{position:absolute;top:calc(var(--kx-vh, 1vh) * 22);bottom:calc(var(--kx-vh, 1vh) * 22);left:0;right:0;display:flex;justify-content:center;align-items:flex-start}
 
 /* ============ 10. LARGE QUOTE (split wave) ============ */
-.quote{background:var(--black);color:var(--fg);padding:clamp(90px,16vh,180px) 0;overflow:hidden}
+.quote{background:var(--black);color:var(--fg);padding:clamp(90px,calc(var(--kx-vh, 1vh) * 16),180px) 0;overflow:hidden}
 .quote blockquote{margin:0;font:400 clamp(60px,12.4vw,224px)/.98 var(--f-display);text-transform:uppercase;letter-spacing:-.015em}
 .qline{display:flex;justify-content:center;gap:.28em;white-space:nowrap}
 .qline span{display:block;will-change:transform}
 .qline em{font-size:.86em}
-.quote figcaption{text-align:center;margin-top:7vh;font:400 var(--t-d4)/1 var(--f-display);color:var(--red-hi)}
+.quote figcaption{text-align:center;margin-top:calc(var(--kx-vh, 1vh) * 7);font:400 var(--t-d4)/1 var(--f-display);color:var(--red-hi)}
 
 /* ============ 11. REASSURANCE / PROFILES ============ */
-.profiles{padding:clamp(90px,15vh,170px) var(--gutter);text-align:center}
+.profiles{padding:clamp(90px,calc(var(--kx-vh, 1vh) * 15),170px) var(--gutter);text-align:center}
 .profiles h2{font:400 var(--t-d3)/1.18 var(--f-body);letter-spacing:-.01em;margin:0 auto 14px;max-width:420px}
 .profiles>p{color:var(--fg-70);margin:0 auto 46px;max-width:440px}
 .plist{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);max-width:1240px;margin:0 auto 46px;text-align:left}
@@ -273,7 +274,7 @@ html.lenis,html.lenis body{height:auto}
 .footer a:hover .u::after{transform:scaleX(1);transform-origin:0 50%}
 .footer__lead{font:400 var(--t-d4)/1.1 var(--f-display);max-width:420px}
 .footer__social{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
-.footer__scene{margin:9vh 0 4vh;overflow:hidden}
+.footer__scene{margin:calc(var(--kx-vh, 1vh) * 9) 0 calc(var(--kx-vh, 1vh) * 4);overflow:hidden}
 .footer__logo{width:100%;aspect-ratio:1400/323;background:var(--red-hi);-webkit-mask:url(assets/logo.png) center/contain no-repeat;mask:url(assets/logo.png) center/contain no-repeat;will-change:transform}
 .footer__legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--fg-70);letter-spacing:.04em}
 
@@ -281,8 +282,8 @@ html.lenis,html.lenis body{height:auto}
 @media (max-width:900px){
   .kpis{grid-template-columns:repeat(2,1fr)}
   .diptych{grid-template-columns:1fr}
-  .diptych__sticky{position:relative;top:0;height:75vh}
-  .rgrid{grid-template-columns:repeat(2,1fr);padding:2vh 0 10vh}
+  .diptych__sticky{position:relative;top:0;height:calc(var(--kx-vh, 1vh) * 75)}
+  .rgrid{grid-template-columns:repeat(2,1fr);padding:calc(var(--kx-vh, 1vh) * 2) 0 calc(var(--kx-vh, 1vh) * 10)}
   .plist{grid-template-columns:1fr}
   .plist a{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 14px;padding:16px 4px}
   .plist b{margin:0;grid-column:1}
@@ -291,14 +292,14 @@ html.lenis,html.lenis body{height:auto}
   .plist .label{display:none}
   .footer__top{grid-template-columns:1fr 1fr}
   .footer__lead{grid-column:1/-1;order:-1;margin-bottom:24px}
-  .panel__copy{left:var(--gutter);right:var(--gutter);bottom:calc(var(--gutter) + 12vh)}
+  .panel__copy{left:var(--gutter);right:var(--gutter);bottom:calc(var(--gutter) + calc(var(--kx-vh, 1vh) * 12))}
   .stepper__dots{display:none}
   .header .btn .hide-m{display:none}
 }
 @media (max-width:560px){
   .loader__title{font-size:clamp(40px,12.4vw,60px)}
   .panel__stat{font-size:clamp(64px,20vw,96px)}
-  .panel__stat+.panel__stat{top:calc(var(--header-h) + 6vh + 100px);bottom:auto}
+  .panel__stat+.panel__stat{top:calc(var(--header-h) + calc(var(--kx-vh, 1vh) * 6) + 100px);bottom:auto}
   .tile{padding:10px}
   .tile__foot>span:first-child{display:none}
   .discover__t{font-size:clamp(52px,15.5vw,80px)}
@@ -311,7 +312,7 @@ html.lenis,html.lenis body{height:auto}
   /* prevent iOS elastic overscroll from snapping sticky sections */
   body{overscroll-behavior-y:none}
   /* shorter discover on mobile — each phase ~1 swipe instead of 1.3 */
-  .discover{height:240vh}
+  .discover{height:calc(var(--kx-vh, 1vh) * 240)}
   /* parallax is disabled on mobile — no point keeping compositor layers */
   .media .px{will-change:auto}
   .footer__logo{will-change:auto}
@@ -326,6 +327,17 @@ html.lenis,html.lenis body{height:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
   .loader{display:none}
 }
+
+</style>
+<style>
+/* Mobile scroll/layout policy. Keep decorative layers inside the viewport. */
+@media (max-width:900px), (pointer:coarse) {
+  html { overflow-x:clip; }
+  body { overflow-x:clip; }
+  * { -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
+  img, video { max-width:100%; }
+}
+
 </style>
 </head>
 <body>
@@ -568,7 +580,7 @@ const map = (v, a, b) => clamp((v - a) / (b - a));
 const easeInOutCubic = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
 const easeOutQuart = t => 1 - Math.pow(1 - t, 4);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let vw = innerWidth, vh = innerHeight;
+let vw = innerWidth, vh = KXMotion.height;
 
 /* ================= BUILD GRID ================= */
 const grid = $('#rgrid');
@@ -584,8 +596,8 @@ grid.innerHTML = cells.join('');
 
 /* ================= SMOOTH SCROLL ================= */
 let lenis = null;
-if (!reduced && window.Lenis) {
-  lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
+if (window.KXMotion) {
+  lenis = KXMotion.createScroll({ lerp: 0.075, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
 }
 const scrollTo = (target) => {
   const el = typeof target === 'string' ? $(target) : target;
@@ -630,7 +642,7 @@ const WIPE = () => vh * 0.9;         // scroll distance per panel wipe
 const FLIP = () => vh * (vw <= 700 ? 1.5 : 0.8); // ≤700px: heavier flip — 1.5× vh so a single swipe can't skip panels
 let stepSwipe = false;               // ≤700px: timeline flips full-screen chapters horizontally on vertical scroll
 function measure(){
-  vw = innerWidth; vh = innerHeight;
+  vw = innerWidth; vh = KXMotion.height;
   const swipe = vw <= 700;
   if (swipe !== stepSwipe) {          // mode switch: drop the inline styles the other mode wrote
     stepSwipe = swipe; step.classList.toggle('is-swipe', swipe);
@@ -642,7 +654,7 @@ function measure(){
   L = {
     disc: top(disc), discH: disc.offsetHeight,
     step: top(step), stepH: step.offsetHeight,
-    footer: top(footer),
+    footer: top(footer), footerH: footer.offsetHeight, brandW: brand.offsetWidth, capW: cap.offsetWidth,
     q: qlines.map(l => ({ top: top(l), h: l.offsetHeight })),
     px: pxMedia.map(p => ({ top: top(p.parentElement), h: p.parentElement.offsetHeight })),
     themed: themed.map(s => ({ el: s, top: top(s), h: s.offsetHeight }))
@@ -718,7 +730,7 @@ function tickStepper(y){
   dots.forEach((d, i) => d.classList.toggle('is-active', i === active));
   dotsWrap.classList.toggle('is-on', g > .98);
   const capP = map(sy, GROW() * .7, GROW() + WIPE() * (panels.length - 1));
-  cap.style.transform = `translate3d(${lerp(vw * .55, -(cap.offsetWidth - vw * .55), capP)}px,0,0)`;
+  cap.style.transform = `translate3d(${lerp(vw * .55, -(L.capW - vw * .55), capP)}px,0,0)`;
   cap.style.opacity = map(g, .7, 1);
   capWords.forEach((w, i) => w.style.opacity = capP > i / 3 && capP < (i + 1) / 3 + .02 ? 1 : .42);
 }
@@ -739,7 +751,7 @@ function tickSwipe(y){
   dots.forEach((d, i) => d.classList.toggle('is-active', i === active));
   dotsWrap.classList.toggle('is-on', pos > -.5);
   const prog = Math.max(0, pos) / (n - 1);                         // caption slides in with the first panel, then follows the chapters
-  cap.style.transform = `translate3d(${lerp(vw * .55, -(cap.offsetWidth - vw * .55), prog) + Math.max(0, -pos) * vw}px,0,0)`;
+  cap.style.transform = `translate3d(${lerp(vw * .55, -(L.capW - vw * .55), prog) + Math.max(0, -pos) * vw}px,0,0)`;
   cap.style.opacity = 1;
   capWords.forEach((w, i) => w.style.opacity = prog > i / 3 - .001 && prog < (i + 1) / 3 + .02 ? 1 : .42);
 }
@@ -755,7 +767,7 @@ function tick(time){
   heroMedia.style.transform = `translate3d(0,${y * .25}px,0) scale(${1.06 - .06 * hp})`;
   heroTag.style.opacity = 1 - map(y, 0, vh * .22);
   const lp = easeInOutCubic(map(y, 0, vh * .66));
-  const bw = brand.offsetWidth, targetW = vw < 700 ? 84 : 112;
+  const bw = L.brandW, targetW = vw < 700 ? 84 : 112;
   const s = lerp(1, targetW / bw, lp);
   const startTop = vh * .5 - (bw * 323 / 1400) * .72, endTop = 38 - (targetW * 323 / 1400) / 2;
   brand.style.transform = `translate3d(-50%,${lerp(startTop, endTop, lp)}px,0) scale(${s})`;
@@ -779,7 +791,7 @@ function tick(time){
 
   /* --- QUOTE: each line splits apart as it crosses the viewport --- */
   if (L.q.length && y + vh > L.q[0].top - 100 && y < L.q[L.q.length-1].top + L.q[L.q.length-1].h + 100) {
-    const amp = Math.min(vw * .2, 300);
+    const amp = KXMotion.compact() || reduced ? 0 : Math.min(vw * .2, 300);
     qlines.forEach((l, i) => {
       const m = L.q[i]; const t = map(y + vh, m.top + m.h * .5, m.top + m.h * .5 + vh);   // 0 at bottom edge → 1 at top edge
       const k = Math.sin(t * Math.PI) ** 2 * (i % 2 ? 1 : .8);
@@ -789,7 +801,7 @@ function tick(time){
   }
 
   /* --- FOOTER: logo rises out of the floor --- */
-  const fp = easeOutQuart(map(y + vh, L.footer + vh * .2, L.footer + footer.offsetHeight));
+  const fp = easeOutQuart(map(y + vh, L.footer + vh * .2, L.footer + L.footerH));
   footLogo.style.transform = `translate3d(0,${(1 - fp) * 55}%,0)`;
 
   /* --- HEADER THEME: which section sits under the header line --- */
@@ -799,7 +811,17 @@ function tick(time){
   if (y < vh * .66) theme = 'dark';                         // logo still over the hero photo
   if (theme !== lastTheme) { header.dataset.theme = theme; brand.dataset.theme = theme; lastTheme = theme; }
 }
-function raf(time){ lenis && lenis.raf(time); tick(time); requestAnimationFrame(raf); }
+let lastScroll = -1, lastPaint = 0;
+function raf(time) {
+  if (!document.hidden) {
+    lenis && lenis.raf(time);
+    // Touch scroll remains native. Static frames need no layout or canvas work.
+    if (!KXMotion.compact() && !reduced || scrollY !== lastScroll || time - lastPaint > 250 && !reduced) {
+      tick(time); lastScroll = scrollY; lastPaint = time;
+    }
+  }
+  requestAnimationFrame(raf);
+}
 
 /* ================= LOADER ================= */
 const loader = $('#loader'), bar = $('#loaderBar'), pct = $('#loaderPct'), slot = $('#loaderSlot');
@@ -841,7 +863,7 @@ function expand(){
 
 /* ================= BOOT ================= */
 measure(); sizeCanvas();
-addEventListener('resize', () => { measure(); sizeCanvas(); lenis && lenis.resize(); });
+KXMotion.onResize( () => { measure(); sizeCanvas(); lenis && lenis.resize(); });
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure);
 addEventListener('load', measure);
 requestAnimationFrame(raf);

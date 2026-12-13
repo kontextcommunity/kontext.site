@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="assets/js/motion.js"></script>
 <title>kontext.stage — Live Design</title>
 <style>
 @font-face { font-family: 'Steppe'; src: url('assets/fonts/Steppe-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
 @font-face { font-family: 'Steppe'; src: url('assets/fonts/Steppe-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
 @font-face { font-family: 'Steppe'; src: url('assets/fonts/Steppe-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; }
+
 </style>
 <style>
 
@@ -81,7 +83,7 @@ a { color: inherit; text-decoration: none; }
 #hero {
   padding: 100px var(--mg) 60px;
   border-bottom: 1px solid var(--dim);
-  min-height: 100svh;
+  min-height: calc(var(--kx-vh, 1vh) * 100);
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
 }
@@ -251,6 +253,19 @@ footer { border-top: 1px solid var(--dim); padding: 0 var(--mg); height: 44px; d
   }
 }
 
+</style>
+<style>
+/* Mobile scroll/layout policy. Keep decorative layers inside the viewport. */
+@media (max-width:900px), (pointer:coarse) {
+  html { overflow-x:clip; }
+  body { overflow-x:clip; }
+  * { -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
+  img, video { max-width:100%; }
+}
+@media (max-width:900px), (pointer:coarse) {
+  #td-svg { min-width:0!important; }
+  .plug-headline { font-size:clamp(1.6rem,7.8vw,3.6rem); overflow-wrap:anywhere; }
+}
 </style>
 </head>
 <body>
@@ -677,15 +692,16 @@ applyI18n();
 
 /* ─── GSAP + LENIS ───────────────────────────────────── */
 gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
-const lenis = new Lenis({
+const lenis = KXMotion.createScroll({
   duration: 1.4,
   easing: t => 1 - Math.pow(1 - t, 4),
   wheelMultiplier: 0.7,
   smoothWheel: true,
 });
 lenis.on('scroll', ScrollTrigger.update);
-gsap.ticker.add(time => lenis.raf(time * 1000));
+if (!lenis.native) gsap.ticker.add(time => lenis.raf(time * 1000));
 gsap.ticker.lagSmoothing(0);
 
 document.querySelectorAll('a[href^="#"]').forEach(a => {

@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
+<script src="assets/js/motion.js"></script>
 <title>kontext.dsgn — Graphic Design</title>
 <style>
 @font-face { font-family: 'Steppe'; src: url('assets/fonts/Steppe-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
 @font-face { font-family: 'Steppe'; src: url('assets/fonts/Steppe-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
 @font-face { font-family: 'Steppe'; src: url('assets/fonts/Steppe-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; }
+
 </style>
 <style>
 /* ─── RESET ─────────────────────────────────────── */
@@ -95,7 +97,7 @@ section > *:not(.guide-svg){position:relative;z-index:1}
 
 /* ─── HERO ───────────────────────────────────────── */
 #hero{
-  min-height:100vh;
+  min-height:calc(var(--kx-vh, 1vh) * 100);
   background:var(--bg);
   padding:100px var(--mg) 60px;
   display:flex;flex-direction:column;justify-content:center;
@@ -483,6 +485,16 @@ footer{
   .ft-right { gap: 12px; }
 }
 </style>
+<style>
+/* Mobile scroll/layout policy. Keep decorative layers inside the viewport. */
+@media (max-width:900px), (pointer:coarse) {
+  html { overflow-x:clip; }
+  body { overflow-x:clip; }
+  * { -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
+  img, video { max-width:100%; }
+}
+
+</style>
 </head>
 <body>
 
@@ -734,16 +746,17 @@ footer{
 })();
 
 gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
 /* ─── LENIS — тяжёлый скролл ─────────────────────── */
-const lenis = new Lenis({
+const lenis = KXMotion.createScroll({
   duration:        4.2,
   easing:          t => 1 - Math.pow(1 - t, 4),
   wheelMultiplier: 0.4,
   smoothWheel:     true,
 });
 lenis.on('scroll', ScrollTrigger.update);
-gsap.ticker.add(time => lenis.raf(time * 1000));
+if (!lenis.native) gsap.ticker.add(time => lenis.raf(time * 1000));
 gsap.ticker.lagSmoothing(0);
 
 /* ─── NAV ANCHORS через Lenis ─────────────────────── */
@@ -812,6 +825,7 @@ document.querySelectorAll('.rv').forEach(el => {
 
 /* ─── LETTER-WIDTH HOVER ──────────────────────────── */
 (function() {
+  if (KXMotion.compact() || KXMotion.reduced) return;
   const R = 120, W_MIN = 200, W_MAX = 800;
   document.querySelectorAll('.lw-target').forEach(el => {
     const text = el.textContent;
@@ -1161,6 +1175,7 @@ function buildGuides() {
 
 /* ─── GUIDE SCROLL TRIGGERS ───────────────────────── */
 function addGuideScrollTriggers() {
+  if (KXMotion.compact() || KXMotion.reduced) return;
   /* убиваем старые, если перестраиваем после ресайза */
   ScrollTrigger.getAll()
     .filter(st => st.vars.id && st.vars.id.startsWith('guide-'))
@@ -1209,7 +1224,7 @@ function addGuideScrollTriggers() {
 
 /* ─── RESIZE ──────────────────────────────────────── */
 let resizeT;
-window.addEventListener('resize', () => {
+KXMotion.onResize(() => {
   clearTimeout(resizeT);
   resizeT = setTimeout(() => {
     document.querySelectorAll('.guide-svg').forEach(s => s.remove());

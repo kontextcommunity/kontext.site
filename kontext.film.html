@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+<script src="assets/js/motion.js"></script>
   <title>kontext.film — Moving Image</title>
   <style>
     @font-face {
@@ -36,7 +37,7 @@
       cursor: none;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      height: 100dvh;
+      height: calc(var(--kx-vh, 1vh) * 100);
     }
     @media (pointer: coarse) {
       body { cursor: auto; overflow: auto; height: auto; }
@@ -119,7 +120,7 @@
     .bat-fill { height:100%; width:80%; background:rgba(255,255,255,0.48); border-radius:1px; }
     .bat-pct { font-family:'Courier New',monospace; font-size:8.5px; color:var(--dim); }
 
-    @media (max-width: 700px) {
+    @media (max-width: 900px) {
       .tb-nav, .tb-rec, .tb-bat, .tb-sep, .tb-counter, .tb-time, .tb-div { display: none; }
       .topbar { height: 46px; padding: 0 1.1rem; }
       .tb-logo { font-size: 14px; }
@@ -129,7 +130,7 @@
     .mob-strip {
       display: none;
     }
-    @media (max-width: 700px) {
+    @media (max-width: 900px) {
       .mob-strip {
         display: flex;
         position: fixed; top: 46px; left: 0; right: 0; z-index: 200;
@@ -166,7 +167,7 @@
       display: grid;
       grid-template-columns: 220px 1fr;
     }
-    @media (max-width: 700px) {
+    @media (max-width: 900px) {
       .site {
         position: static;
         display: block;
@@ -251,7 +252,7 @@
       overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
     }
     .main::-webkit-scrollbar { display: none; }
-    @media (max-width: 700px) {
+    @media (max-width: 900px) {
       .main { overflow: visible; height: auto; }
     }
 
@@ -409,7 +410,7 @@
     .sbi-dot.g { background: #24C45A; }
     .sb-r { margin-left: auto; display: flex; gap: 1.4rem; }
 
-    @media (max-width: 700px) {
+    @media (max-width: 900px) {
       /* statbar — static at bottom */
       .statbar {
         position: static;
@@ -494,7 +495,18 @@
     }
     .main      { animation-delay: -1.2s; }
     .mob-strip { animation-delay: -2.4s; }
-  </style>
+
+</style>
+<style>
+/* Mobile scroll/layout policy. Keep decorative layers inside the viewport. */
+@media (max-width:900px), (pointer:coarse) {
+  html { overflow-x:clip; }
+  body { overflow-x:clip; }
+  * { -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
+  img, video { max-width:100%; }
+}
+
+</style>
 </head>
 <body>
 
@@ -847,10 +859,13 @@ function selectProj(idx) {
 
   // scroll active mob-btn into view
   const activeMobBtn = document.querySelectorAll('.mob-btn')[idx];
-  if (activeMobBtn) activeMobBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  if (activeMobBtn) {
+    const strip = activeMobBtn.parentElement;
+    strip.scrollTo({ left: activeMobBtn.offsetLeft - (strip.clientWidth - activeMobBtn.offsetWidth) / 2, behavior: KXMotion.reduced ? 'instant' : 'smooth' });
+  }
 
   // scroll to top: main panel (desktop) or window (mobile)
-  const isMobile = window.innerWidth <= 700;
+  const isMobile = window.innerWidth <= 900;
   if (isMobile) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } else {
@@ -889,6 +904,7 @@ let mx = 0, my = 0, rx = 0, ry = 0;
 document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
 
 (function loop() {
+  if (KXMotion.compact() || KXMotion.reduced) return;
   rx += (mx - rx) * 0.12;
   ry += (my - ry) * 0.12;
   cur.style.left  = mx + 'px';
@@ -940,6 +956,7 @@ async function applyThumbnails() {
 // ── FILM GRAIN ────────────────────────────────────────────────────────────────
 (function initGrain() {
   const c = document.getElementById('grain-c');
+  if (KXMotion.compact() || KXMotion.reduced) { c.remove(); return; }
   const ctx = c.getContext('2d');
 
   function resize() {
@@ -950,6 +967,7 @@ async function applyThumbnails() {
   window.addEventListener('resize', resize);
 
   function frame() {
+    if (document.hidden) { setTimeout(frame, 250); return; }
     const W = c.width, H = c.height;
     const buf = new Uint8ClampedArray(W * H * 4);
     for (let i = 0; i < buf.length; i += 4) {

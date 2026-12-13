@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<script src="assets/js/motion.js"></script>
   <title>kontext. — Creative Agency</title>
   <style>
     /* Steppe Regular — uses locally installed copy */
@@ -128,7 +129,7 @@
       --pad:          1rem;
       --pad-c:        calc(var(--pad) * 2 + 1rem);
       --col:          calc(33.333vw - var(--pad-c) * 2 / 3 - 2rem);
-      --full-h:       calc(100dvh - var(--pad));
+      --full-h:       calc(calc(var(--kx-vh, 1vh) * 100) - var(--pad));
     }
 
     html {
@@ -168,7 +169,7 @@
       position: fixed;
       top: 0; left: 0;
       width: 100%;
-      height: 100dvh;
+      height: calc(var(--kx-vh, 1vh) * 100);
       z-index: 200;
       display: flex;
       flex-direction: column;
@@ -401,7 +402,7 @@
     .work-sticky {
       position: sticky;
       top: 0;
-      height: 100dvh;
+      height: calc(var(--kx-vh, 1vh) * 100);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -802,7 +803,7 @@
     /* ══ CONTACT — full-height scattered links ══
        faithful to lisovskiy contacts section */
     #contact {
-      min-height: 100vh;
+      min-height: calc(var(--kx-vh, 1vh) * 100);
       padding: 0 var(--pad-c);
       position: relative;
       border-top: 1px solid var(--border);
@@ -811,7 +812,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 100vh;
+      min-height: calc(var(--kx-vh, 1vh) * 100);
       padding: var(--pad-c) 0;
     }
     .lsv-contact-row { display: flex; }
@@ -1300,7 +1301,25 @@
     @media (max-width: 500px) {
       .ft-main { grid-template-columns: 1fr; }
     }
-  </style>
+
+</style>
+<style>
+/* Mobile scroll/layout policy. Keep decorative layers inside the viewport. */
+@media (max-width:900px), (pointer:coarse) {
+  html { overflow-x:clip; }
+  body { overflow-x:clip; }
+  * { -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
+  img, video { max-width:100%; }
+}
+/* Native touch gallery: horizontal swipes never move the document vertically. */
+.native-gallery { min-height:0!important; }
+.native-gallery .work-sticky { position:relative; height:auto; overflow:visible; }
+.native-gallery .carousel-track { width:100%; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; padding-top:30px; transform:none!important; will-change:auto; }
+.native-gallery .c-item { scroll-snap-align:center; }
+.native-gallery .c-item__num span, .native-gallery .c-item__name span { transform:none; }
+.native-gallery .c-item__frame { max-width:80vw; }
+
+</style>
 </head>
 <body>
 
@@ -2461,13 +2480,16 @@
     /* ── animation loop ── */
     function loop() {
       if (phase === 'done') return;
-      render();
+      if (!document.hidden) render();
       rafId = requestAnimationFrame(loop);
     }
 
     /* ── destroy: strip density chars, keep rAF alive, then dissolve ── */
     function destroy() {
       if (!canKill || phase !== 'idle') return;
+      if (KXMotion.compact() || KXMotion.reduced) {
+        phase = 'done'; cancelAnimationFrame(rafId); matrixEl.remove(); onPreloaderDone(); return;
+      }
       phase = 'destroy';
       hintEl.classList.remove('show');
       if (touchHintEl) touchHintEl.classList.remove('show');
@@ -2573,7 +2595,7 @@
       hadDrag = false;
     });
 
-    window.addEventListener('resize', () => {
+    KXMotion.onResize( () => {
       if (phase !== 'done') buildGrid();
     });
 
@@ -2581,6 +2603,7 @@
     measureChar();
     buildGrid();
     loop();
+    if (KXMotion.compact() || KXMotion.reduced) setTimeout(() => { canKill = true; destroy(); }, 600);
 
     /* allow kill after 1.4s, show desktop hint at 2.2s */
     setTimeout(() => { canKill = true; }, 1400);
@@ -2669,6 +2692,7 @@
       });
 
       (function rafRing() {
+        if (KXMotion.compact() || KXMotion.reduced) return;
         rx += (mx - rx) * 0.11;
         ry += (my - ry) * 0.11;
         ring.style.left = rx + 'px';
@@ -2728,7 +2752,7 @@
       /* align horizontal grid to body text baseline */
       requestAnimationFrame(() => {
         alignGridToText();
-        window.addEventListener('resize', alignGridToText, { passive: true });
+        KXMotion.onResize( alignGridToText, { passive: true });
       });
 
       /* ════════════════════════════════════════
@@ -2802,7 +2826,7 @@
           sbH = sbCvs.height = Math.round(r.height || window.innerHeight);
         }
         sbResize();
-        window.addEventListener('resize', sbResize, { passive: true });
+        KXMotion.onResize( sbResize, { passive: true });
         let sbA = 0, sbB = 0, sbTgtA = 0, sbTgtB = 0;
         let sbMx = window.innerWidth / 2, sbMy = window.innerHeight / 2;
 
@@ -3051,6 +3075,12 @@
       const tlLabels = document.getElementById('cTlLabels');
       if (!section || !sticky || !track) return;
 
+      if (KXMotion.compact() || KXMotion.reduced) {
+        section.classList.add('native-gallery');
+        if (tlRail) tlRail.parentElement.hidden = true;
+        return;
+      }
+
       let stickyAbsTop = 0;
       let maxX         = 0;
       const tickEls    = [];
@@ -3219,7 +3249,7 @@
       });
 
       window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', () => {
+      KXMotion.onResize( () => {
         section.style.minHeight = '';
         requestAnimationFrame(init);
       }, { passive: true });

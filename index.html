@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="assets/js/motion.js"></script>
   <title>kontext. — Creative Agency</title>
 
   <style>
   @font-face { font-family: 'Steppe'; src: url('assets/fonts/Steppe-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
   @font-face { font-family: 'Steppe'; src: url('assets/fonts/Steppe-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
   @font-face { font-family: 'Steppe'; src: url('assets/fonts/Steppe-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; }
-  </style>
+
+</style>
 
   <style>
+    html { overflow-x:clip; }
+
     /* ─── TOKENS ────────────────────────────────────────── */
     :root {
       --black:  #0B0B0B;
@@ -41,7 +45,7 @@
       font-family: var(--f);
       font-weight: 400;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
       text-align: center;
     }
     a { color: inherit; text-decoration: none; }
@@ -162,7 +166,7 @@
     .hero-section::before {
       content: '';
       position: absolute; left: -8%; right: -8%; bottom: 28%;
-      height: 60vh;
+      height: calc(var(--kx-vh, 1vh) * 60);
       border-radius: 50%;
       border: 1px solid rgba(237,235,230,0.04);
       pointer-events: none; z-index: 0;
@@ -578,6 +582,7 @@
 
     /* ─── INTRO PANEL (scatter effect) ──────────────────── */
     #intro-panel {
+      overflow: hidden;
       position: fixed;
       inset: 0;
       z-index: 200;
@@ -902,6 +907,24 @@
     .footer-wrap { flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
   }
   </style>
+<style>
+/* Mobile scroll/layout policy. Keep decorative layers inside the viewport. */
+@media (max-width:900px), (pointer:coarse) {
+  html { overflow-x:clip; }
+  body { overflow-x:clip; }
+  * { -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
+  img, video { max-width:100%; }
+}
+@media (max-width:900px), (pointer:coarse) {
+  #intro-panel { bottom:auto; height:calc(var(--kx-vh) * 100); }
+  #intro-wm { width:calc(100% - 40px); }
+  .iwm-sub { white-space:normal; line-height:1.6; }
+  .nav-wrap { grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); }
+  .nav-left { font-size:9px; max-width:130px; }
+  .site-nav { background:var(--black); }
+  .ticker-section { overflow-x:auto; }
+}
+</style>
 </head>
 <body>
 
@@ -1340,6 +1363,7 @@
    *  Mechanics from kontext.film.v2.html
    * ═══════════════════════════════════════════════════════ */
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   /* ═══════════════ INTRO SCATTER ════════════════════════ */
   (function initIntro() {
@@ -1369,7 +1393,7 @@
 
       requestAnimationFrame(() => {
         const vw = window.innerWidth;
-        const vh = window.innerHeight;
+        const vh = KXMotion.height;
         /* Center of the viewport */
         const cx = vw / 2;
         const cy = vh / 2;
@@ -1425,7 +1449,7 @@
     }
 
     measureFlyOffsets();
-    window.addEventListener('resize', measureFlyOffsets);
+    KXMotion.onResize(measureFlyOffsets);
     window.addEventListener('scroll', updateIntro, { passive: true });
     updateIntro();
   })();
@@ -1493,7 +1517,7 @@
   })();
 
   /* ── Lenis smooth scroll ────────────────────────────── */
-  const lenis = new Lenis({
+  const lenis = KXMotion.createScroll({
     duration:        4.2,
     easing:          t => 1 - Math.pow(1 - t, 4),
     wheelMultiplier: 0.4,
@@ -1501,7 +1525,7 @@
     infinite:        false,
   });
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add(time => lenis.raf(time * 1000));
+  if (!lenis.native) gsap.ticker.add(time => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 
   /* ── Smooth anchor scrolling ────────────────────────── */
@@ -1640,7 +1664,7 @@
   /* ═══════════════ TICKER ════════════════════════════ */
   (function initTicker() {
     const track = document.getElementById('ticker-track');
-    if (!track) return;
+    if (!track || KXMotion.compact() || KXMotion.reduced) return;
     track.innerHTML += track.innerHTML; /* duplicate for seamless loop */
     const w = track.scrollWidth / 2;
     gsap.to(track, { x: -w, duration: 32, ease: 'none', repeat: -1 });
@@ -1674,7 +1698,7 @@
   /* ═══════════════ PULL QUOTE — WORD SCRUB ═══════════ */
   (function initQuote() {
     const el = document.getElementById('quote-main');
-    if (!el || !window.SplitType) return;
+    if (!el || !window.SplitType || KXMotion.compact() || KXMotion.reduced) return;
 
     const split = new SplitType(el, { types: 'words' });
     gsap.set(split.words, { color: 'rgba(237,235,230,0.13)' });
@@ -1761,6 +1785,7 @@
 
   /* ═══════════════ NAV — hide on scroll down ═════════ */
   (function initNavScroll() {
+    if (KXMotion.compact() || KXMotion.reduced) return;
     let lastY = 0;
     ScrollTrigger.create({
       onUpdate(self) {
