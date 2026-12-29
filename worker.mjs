@@ -10,8 +10,21 @@ function unavailable(status = 502) {
 
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
-    if (pathname !== '/download/plugin') return env.ASSETS.fetch(request);
+    const url = new URL(request.url);
+    const { pathname } = url;
+    if (pathname !== '/download/plugin') {
+      if (/^\/kontext\.(film|stage|dsgn)\.html$/.test(pathname) ||
+          ['/index.html', '/kontext', '/kontext.html'].includes(pathname)) {
+        url.pathname = pathname.startsWith('/kontext.') && pathname !== '/kontext.html'
+          ? pathname.slice(0, -5) : '/';
+        return Response.redirect(url.href, 301);
+      }
+      const asset = await env.ASSETS.fetch(request);
+      if (url.hostname === 'kontext-site.kntxt-comm.workers.dev') return asset;
+      const preview = new Response(asset.body, asset);
+      preview.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return preview;
+    }
 
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });

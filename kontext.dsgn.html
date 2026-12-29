@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <script src="assets/js/motion.js"></script>
-<title>kontext.dsgn — Graphic Design</title>
 <style>
 @font-face { font-family: 'Steppe'; src: url('assets/fonts/Steppe-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
 @font-face { font-family: 'Steppe'; src: url('assets/fonts/Steppe-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; }
@@ -495,7 +494,24 @@ footer{
 }
 
 </style>
-</head>
+<!-- kx:start --><title>Brand Identity &amp; Art Direction · kontext.dsgn</title>
+<link rel="canonical" href="https://kontext-site.kntxt-comm.workers.dev/kontext.dsgn">
+<link rel="alternate" hreflang="en" href="https://kontext-site.kntxt-comm.workers.dev/kontext.dsgn">
+<link rel="alternate" hreflang="ru" href="https://kontext-site.kntxt-comm.workers.dev/ru/design/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kontext-site.kntxt-comm.workers.dev/kontext.dsgn">
+<meta property="og:title" content="Brand Identity &amp; Art Direction · kontext.dsgn">
+<meta property="og:description" content="Explore visual identity, graphic design and art direction projects from kontext.dsgn. Get in touch about your brief.">
+<meta property="og:image" content="https://kontext-site.kntxt-comm.workers.dev/social-card.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Brand Identity &amp; Art Direction · kontext.dsgn">
+<meta name="twitter:description" content="Explore visual identity, graphic design and art direction projects from kontext.dsgn. Get in touch about your brief.">
+<meta name="twitter:image" content="https://kontext-site.kntxt-comm.workers.dev/social-card.png">
+<meta name="description" content="Explore visual identity, graphic design and art direction projects from kontext.dsgn. Get in touch about your brief.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kontext-site.kntxt-comm.workers.dev/#organization","name":"kontext.","url":"https://kontext-site.kntxt-comm.workers.dev/"},{"@type":"WebSite","@id":"https://kontext-site.kntxt-comm.workers.dev/#website","url":"https://kontext-site.kntxt-comm.workers.dev/","name":"kontext.","publisher":{"@id":"https://kontext-site.kntxt-comm.workers.dev/#organization"}},{"@type":"WebPage","url":"https://kontext-site.kntxt-comm.workers.dev/kontext.dsgn","name":"Brand Identity & Art Direction · kontext.dsgn","description":"Explore visual identity, graphic design and art direction projects from kontext.dsgn. Get in touch about your brief.","inLanguage":"en","isPartOf":{"@id":"https://kontext-site.kntxt-comm.workers.dev/#website"}}]}</script>
+<link rel="stylesheet" href="/assets/kx.css"><script defer src="/assets/js/kx-events.js" data-section="design"></script>
+<noscript><style>#loader,#intro-panel,#intro-spacer,.cursor,.cursor-ring{display:none!important}html,body{overflow:auto!important;height:auto!important;cursor:auto!important}body *{animation:none!important;opacity:1!important;visibility:visible!important;transform:none!important;cursor:auto!important}.kx-info{display:block!important;position:relative!important;z-index:99999}</style></noscript><!-- kx:end --></head>
 <body>
 
 <!-- PRELOADER -->
@@ -513,7 +529,7 @@ footer{
     <li><a href="#works" data-i18n="nav.works">Works</a></li>
     <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
   </ul>
-  <button id="lang-toggle">RU</button>
+  <a id="lang-toggle" hreflang="ru" lang="ru" href="/ru/design/" aria-label="Русский">RU</a>
 </nav>
 
 <!-- HERO -->
@@ -588,7 +604,7 @@ footer{
     </div>
   </div>
   <div class="wk-grid">
-    <a href="dsgn/peak/"
+    <a href="/dsgn/peak/"
        target="_blank" rel="noopener"
        class="wk-card rv">
       <div class="wk-card-bg">
@@ -606,7 +622,7 @@ footer{
         </div>
       </div>
     </a>
-    <a href="dsgn/plaksa/"
+    <a href="/dsgn/plaksa/"
        target="_blank" rel="noopener"
        class="wk-card rv">
       <div class="wk-card-bg">
@@ -668,7 +684,7 @@ footer{
 /* ─── i18n ───────────────────────────────────────── */
 (function(){
   const KEY = 'kx-lang';
-  const lang = localStorage.getItem(KEY) || 'en';
+  const lang = document.documentElement.lang;
   const T = {
     en:{
       'loader.sub':'Graphic Design · Art Direction',
@@ -1234,11 +1250,7 @@ KXMotion.onResize(() => {
 }, { passive: true });
 
 /* ─── LANG TOGGLE ─────────────────────────────────── */
-document.getElementById('lang-toggle').addEventListener('click', () => {
-  const next = (window.__kxLang === 'ru') ? 'en' : 'ru';
-  localStorage.setItem(window.__kxKey, next);
-  location.reload();
-});
+
 </script>
-</body>
+<!-- kx:start --><section id="kx-info" class="kx-info"><p>Explore visual identity, graphic design and art direction projects from kontext.dsgn. Get in touch about your brief.</p><p>Artist press kits · <a href="/dsgn/peak/">PEAK</a> · <a href="/dsgn/plaksa/">PLAKSA</a></p><p><a href="https://t.me/kontextcommunity">Send a brief</a> · Include the city, dates and deliverables.</p></section><!-- kx:end --></body>
 </html>

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "home-en",
+    "path": "/",
+    "lang": "en",
+    "group": "home",
+    "title": "Creative Agency for Design, Film & Live Experiences · kontext.",
+    "description": "Explore brand identity, art direction, event films and live visual design from the kontext. creative studio."
+  },
+  {
+    "id": "home-ru",
+    "path": "/ru/",
+    "lang": "ru",
+    "group": "home",
+    "title": "Креативная студия: дизайн, видео и сценические проекты · kontext.",
+    "description": "Айдентика, арт-дирекшн, видео и сценические проекты студии kontext. Работы, направления и контакты."
+  },
+  {
+    "id": "design-ru",
+    "path": "/ru/design/",
+    "lang": "ru",
+    "group": "design",
+    "title": "Айдентика и арт-дирекшн · kontext.dsgn",
+    "description": "Графический дизайн, айдентика, арт-дирекшн и цифровые проекты. Посмотрите работы kontext.dsgn и обсудите задачу со студией."
+  },
+  {
+    "id": "design-en",
+    "path": "/kontext.dsgn",
+    "lang": "en",
+    "group": "design",
+    "title": "Brand Identity & Art Direction · kontext.dsgn",
+    "description": "Explore visual identity, graphic design and art direction projects from kontext.dsgn. Get in touch about your brief."
+  },
+  {
+    "id": "film-en",
+    "path": "/kontext.film",
+    "lang": "en",
+    "group": "film",
+    "title": "Event Films & Moving Image · kontext.film",
+    "description": "Watch event films, short films and documentary work by kontext.film. Contact the studio about a moving image project."
+  },
+  {
+    "id": "film-ru",
+    "path": "/ru/film/",
+    "lang": "ru",
+    "group": "film",
+    "title": "Видеопродакшн и съёмка мероприятий · kontext.film",
+    "description": "Фильмы о мероприятиях, короткий метр и документальные работы kontext.film. Обсудите съёмку или монтаж со студией."
+  },
+  {
+    "id": "stage-ru",
+    "path": "/ru/stage/",
+    "lang": "ru",
+    "group": "stage",
+    "title": "Сценический визуал и интерактивные инсталляции · kontext.stage",
+    "description": "Генеративная графика, свет и звук для концертов, инсталляций и событий. Узнайте, как kontext.stage работает с площадкой."
+  },
+  {
+    "id": "stage-en",
+    "path": "/kontext.stage",
+    "lang": "en",
+    "group": "stage",
+    "title": "Live Visuals & Interactive Installations · kontext.stage",
+    "description": "Explore real-time graphics, light and sound for live events and installations by kontext.stage."
+  },
+  {
+    "id": "plug-en",
+    "path": "/stage/plug/",
+    "lang": "en",
+    "group": "plug",
+    "title": "AI Chat Panel for TouchDesigner · kontext.stage.plug",
+    "description": "Explore the KONTEXT chat panel for building and checking TouchDesigner networks. Find installation and download details."
+  },
+  {
+    "id": "plug-ru",
+    "path": "/ru/touchdesigner-plugin/",
+    "lang": "ru",
+    "group": "plug",
+    "title": "AI-панель для TouchDesigner · kontext.stage.plug",
+    "description": "Чат-панель KONTEXT для сборки и проверки сетей TouchDesigner. Инструкция, совместимость и загрузка."
+  },
+  {
+    "id": "feduk-en",
+    "path": "/work/feduk-event-film/",
+    "lang": "en",
+    "group": "feduk",
+    "title": "FEDUK Event Film · kontext.film",
+    "description": "Concert event film for FEDUK. Watch the project and see the production credits."
+  },
+  {
+    "id": "sanya-en",
+    "path": "/work/amway-sanya-event-film/",
+    "lang": "en",
+    "group": "sanya",
+    "title": "Amway Sanya Event Film · kontext.film",
+    "description": "An event film featured in the kontext.film portfolio. See the Sanya project and production credits."
+  },
+  {
+    "group": "feduk",
+    "lang": "ru",
+    "id": "feduk-ru",
+    "title": "FEDUK — фильм о концерте · kontext.film",
+    "description": "Концерт FEDUK в Москве. Съёмка выступления, работа с живым звуком и монтаж фильма командой kontext.",
+    "path": "/ru/work/feduk-event-film/"
+  },
+  {
+    "group": "sanya",
+    "lang": "ru",
+    "id": "sanya-ru",
+    "title": "Amway Sanya — съёмка конференции · kontext.film",
+    "description": "Два дня конференции Amway в Санье в одном фильме. Посмотрите видео и титры команды kontext.",
+    "path": "/ru/work/amway-sanya-event-film/"
+  },
+  {
+    "group": "peak",
+    "lang": "en",
+    "id": "peak-en",
+    "title": "PEAK — Andrey Glotov",
+    "description": "PEAK — Andrey Glotov. DJ & Sound Designer · Moscow / International.",
+    "path": "/dsgn/peak/"
+  },
+  {
+    "group": "plaksa",
+    "lang": "en",
+    "id": "plaksa-en",
+    "title": "PLAKSA",
+    "description": "PLAKSA — open format DJ. Shanghai · Moscow. House, techno, hip-hop, R&B.",
+    "path": "/dsgn/plaksa/"
+  }
+]

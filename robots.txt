@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kontext-site.kntxt-comm.workers.dev/sitemap.xml

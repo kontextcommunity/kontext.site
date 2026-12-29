@@ -1,0 +1,4 @@
+checked_at,brand,library,query,market,date_filter,advertiser,payer,ad_id,status,format,hook,offer,cta,landing_page,source
+2026-12-30,ROOM 1707,Google Ads Transparency Center,room1707.com,SG,all,,,,zero_in_filter,,,,,,https://adstransparency.google.com/?domain=room1707.com
+2026-12-30,ROOM 1707,Meta Ad Library,ROOM 1707,ALL,active,,,,broad_unverified,,,,,,https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&q=ROOM%201707&search_type=keyword_unordered
+2026-12-30,Labbrand,LinkedIn Ad Library,Labbrand,,,,,,unavailable,,,,,,https://www.linkedin.com/ad-library/search?companyName=Labbrand

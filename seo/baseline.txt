@@ -1,0 +1,28 @@
+HEAD /kontext.dsgn HTTP/2 200  content-type: text/html
+HEAD / HTTP/2 200  content-type: text/html
+HEAD /index.html HTTP/2 307  location: / HTTP/2 200  content-type: text/html
+GET /kontext.dsgn HTTP/2 200  content-type: text/html
+GET / HTTP/2 200  content-type: text/html
+GET /index.html HTTP/2 307  location: / HTTP/2 200  content-type: text/html
+HEAD /kontext.film HTTP/2 200  content-type: text/html
+HEAD /kontext HTTP/2 200  content-type: text/html
+GET /kontext.film HTTP/2 200  content-type: text/html
+HEAD /kontext.stage HTTP/2 200  content-type: text/html
+HEAD /kontext.film.html HTTP/2 307  location: /kontext.film HTTP/2 200  content-type: text/html
+GET /kontext.stage HTTP/2 200  content-type: text/html
+GET /kontext.film.html HTTP/2 307  location: /kontext.film HTTP/2 200  content-type: text/html
+GET /kontext HTTP/2 200  content-type: text/html
+HEAD /stage/plug/ HTTP/2 200  content-type: text/html
+GET /stage/plug/ HTTP/2 200  content-type: text/html
+HEAD /dsgn/peak/ HTTP/2 200  content-type: text/html
+HEAD /dsgn/plaksa/ HTTP/2 200  content-type: text/html
+HEAD /robots.txt HTTP/2 200  content-type: text/plain; charset=utf-8
+GET /robots.txt HTTP/2 200  content-type: text/plain; charset=utf-8
+GET /dsgn/peak/ HTTP/2 200  content-type: text/html
+GET /dsgn/plaksa/ HTTP/2 200  content-type: text/html
+HEAD /sitemap.xml HTTP/2 404
+GET /sitemap.xml HTTP/2 404
+GET /missing-kx-998 HTTP/2 404
+HEAD /missing-kx-998 HTTP/2 404
+HEAD /download/plugin HTTP/2 200  content-type: application/octet-stream content-disposition: attachment; filename="kontext.stage.tox"
+GET /download/plugin HTTP/2 200  content-type: application/octet-stream content-disposition: attachment; filename="kontext.stage.tox"

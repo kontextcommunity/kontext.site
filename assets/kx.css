@@ -1,0 +1,16 @@
+@font-face{font-family:KxSteppe;src:url(/assets/fonts/Steppe-Medium.ttf)}
+.kx-page,.kx-info{margin:0;background:#111;color:#f7f6f3;font:clamp(17px,1.6vw,25px)/1.46 KxSteppe,Arial,sans-serif;letter-spacing:-.025em;overflow-wrap:anywhere}
+.kx-info{position:relative;padding:4vw 6vw;z-index:2}
+.kx-page main{max-width:1150px;margin:auto;padding:4vw 6vw 9vw}
+.kx-page nav{display:flex;justify-content:space-between}
+.kx-page h1,.kx-info h1{font-size:clamp(30px,7vw,104px);letter-spacing:-.055em;line-height:1.04;margin:10vh 0 4vh}
+.kx-page p,.kx-info p,.kx-page ol{margin:1.25em 0;max-width:60ch}
+.kx-page iframe{border:0;width:100%;aspect-ratio:16/9;background:#000}
+.kx-page a,.kx-info a,.kx-open{color:inherit;text-decoration:underline;text-underline-offset:.17em;cursor:pointer}
+.kx-page a:hover,.kx-info a:hover{color:#d2ff61}
+.kx-film{display:none;position:fixed;inset:0;overflow:auto;z-index:9999}
+.kx-film:target{display:block}
+.kx-film #lang-toggle{margin-right:3em}
+.kx-open{position:fixed;right:1rem;bottom:3rem;font:14px/1.5 monospace;z-index:50;background:#111;color:white;padding:8px 12px;border:1px solid #666}
+a#lang-toggle{text-decoration:none}
+a:focus-visible{outline:3px solid #ed702e;outline-offset:3px}

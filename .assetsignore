@@ -9,3 +9,17 @@ worker.mjs
 tests
 DOWNLOADS.md
 dsgn/plaksa/Images
+
+seo
+.claude
+docs
+scripts
+ref
+screenshots
+mine
+3D
+Preloader
+*.md
+*.zip
+KONTEXT_SITE_RULES.txt
+kontext.site media

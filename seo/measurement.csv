@@ -1,0 +1,8 @@
+event,trigger,properties,role
+contact_click,User follows confirmed contact link,division|locale|page_path|contact_channel,secondary
+brief_submit_success,Backend confirms brief accepted,division|locale|page_path|request_id,primary
+case_video_start,Player confirms first playback,division|locale|case_id,secondary
+plugin_download_click,User follows plugin download CTA,locale|page_path|release_version,secondary
+plugin_download_served,Server confirms qualified file response,release_version|response_type,primary_product
+plugin_waitlist_success,Backend confirms waitlist entry,locale|page_path,primary_product
+qualified_lead,Team validates incoming brief,division|source_group|market,primary_business
