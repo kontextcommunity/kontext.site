@@ -17,13 +17,31 @@ const mail='mailto:film@kontext.studio';
 const link=(url,text)=>'<a href="'+url+'">'+text+'</a>';
 function head(r,pair){
  const url=origin+r.path;
- const image=origin+'/social-card.png';
+ const image=origin+(r.group==='peak'?'/dsgn/peak/assets/photos/hero-studio.jpg':'/social-card.png');
  const org={'@type':'Organization','@id':origin+'/#organization',name:'kontext.',url:origin+'/'};
  const site={'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:org.name,publisher:{'@id':org['@id']}};
  const page={'@type':cases[r.group]?'ItemPage':r.group==='film'?'CollectionPage':'WebPage',
   url,name:r.title,description:r.description,inLanguage:r.lang,isPartOf:{'@id':site['@id']}};
  if(cases[r.group]) page.mainEntity={'@type':'CreativeWork',name:cases[r.group][0],creator:{'@id':org['@id']},dateCreated:'2025',url:'https://vimeo.com/'+cases[r.group][1]};
  const tags={'og:type':'website','og:url':url,'og:title':r.title,'og:description':r.description,'og:image':image,'og:locale':r.lang==='ru'?'ru_RU':'en_US','twitter:card':'summary_large_image','twitter:title':r.title,'twitter:description':r.description,'twitter:image':image,description:r.description};
+ if (r.group === 'peak') {
+  const source = fs.readFileSync(file(r.path), 'utf8');
+  const list = source.split('<div class="plist fade">')[1].split('</div>')[0];
+  const sameAs = [...list.matchAll(/href="(https:[^"]+)"/g)].map(m=>m[1]);
+  if (sameAs.length !== 5) throw Error('Review PEAK artist links');
+  page['@type'] = 'ProfilePage';
+  page.mainEntity = {
+   '@type':'Person', '@id':url+'#artist', name:'Andrey Glotov',
+   alternateName:['PEAK','Андрей Глотов'], jobTitle:['DJ','Sound Designer'],
+   url, image, sameAs, description:'Moscow-based DJ and sound designer performing as PEAK.'
+  };
+  Object.assign(tags,{'og:type':'profile','og:image:alt':'Andrey Glotov (PEAK) in the studio',
+    'twitter:image:alt':'Andrey Glotov (PEAK) in the studio','og:image:width':'1733','og:image:height':'2600'});
+ }
+ if (r.path === '/') {
+  tags['google-site-verification']='NngH15LBA5JR0RiAeBH_3BP1HmwZ4EBLL47Tu2DW494';
+  tags['yandex-verification']='8f3bd181dcae947a';
+ }
  return block([
  '<title>'+esc(r.title)+'</title>',
  '<link rel="canonical" href="'+url+'">',
@@ -72,7 +90,7 @@ function content(r){
  const download='<a href="/download/plugin" download data-plugin-download>'+t('Download','Скачать')+' kontext.stage.tox ↓</a>';
  const notes={
  home:links,
- design:t('Artist press kits','Пресс-киты артистов')+' · '+link('/dsgn/peak/','PEAK')+' · '+link('/dsgn/plaksa/','PLAKSA'),
+ design:t('Artist press kits','Пресс-киты артистов')+' · '+link('/dsgn/peak/',t('PEAK — DJ Andrey Glotov','PEAK — диджей Андрей Глотов'))+' · '+link('/dsgn/plaksa/','PLAKSA'),
  stage:t('For a show, send the venue plan, screen layout and cue sheet.','Для расчёта шоу пришлите план площадки, схему экранов и список сцен.')+' '+go('plug',t('TouchDesigner plugin','Плагин TouchDesigner')),
  film:films,
  plug:go('stage',t('Live design studio','Сценический дизайн'))+' · '+download
